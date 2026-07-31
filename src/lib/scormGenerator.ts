@@ -238,18 +238,6 @@ main#question-area {
   margin-top: 4px;
 }
 
-.option-bar-header {
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #475569;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin-bottom: 6px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
 .option-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -497,7 +485,6 @@ function renderQuestion(index) {
   html += '</div>';
 
   html += '<div class="option-bar-container">';
-  html += '<div class="option-bar-header"><span>Cevabınızı Seçin:</span> <span>Klavye: A, B, C, D veya 1, 2, 3, 4</span></div>';
   html += '<div class="option-grid">';
 
   ['A', 'B', 'C', 'D'].forEach(function(opt) {

@@ -147,16 +147,7 @@ export default function ExamPlayer({ project, questions, onExitPreview }: ExamPl
           </div>
 
           {/* BOTTOM OPTION SELECTOR BAR (Clean Letters A, B, C, D) */}
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                Cevabınızı Seçin:
-              </span>
-              <span className="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
-                <Keyboard className="w-3.5 h-3.5 text-slate-400" /> Klavye: A, B, C, D veya 1, 2, 3, 4
-              </span>
-            </div>
-
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3">
             <div className="grid grid-cols-4 gap-3">
               {(['A', 'B', 'C', 'D'] as OptionLetter[]).map((option) => {
                 const isSelected = answers[currentQuestion.id] === option;

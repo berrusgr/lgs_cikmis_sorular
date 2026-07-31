@@ -7,17 +7,20 @@ import { cropQuestionImage } from '@/lib/pdfProcessor';
 
 interface QuestionCropEditorProps {
   documents: PdfDocumentInfo[];
+  topics?: string[];
   onUpdateDocPrefix: (docId: string, prefix: string) => void;
   onQuestionAdded: (question: Question) => void;
 }
 
 export default function QuestionCropEditor({
   documents,
+  topics = [],
   onUpdateDocPrefix,
   onQuestionAdded,
 }: QuestionCropEditorProps) {
   const [selectedDocId, setSelectedDocId] = useState<string>(documents[0]?.id || '');
   const [currentPageIndex, setCurrentPageIndex] = useState<number>(0);
+  const [selectedTopic, setSelectedTopic] = useState<string>(topics[0] || 'Genel Konu');
 
   const activeDoc = documents.find((d) => d.id === selectedDocId) || documents[0];
   const activePage = activeDoc?.pages[currentPageIndex];
@@ -93,7 +96,7 @@ export default function QuestionCropEditor({
         pageNumber: activePage.pageNumber,
         questionNumber: questionNum,
         imageDataUrl: croppedDataUrl,
-        topic: 'Genel Konu',
+        topic: selectedTopic || topics[0] || 'Genel Konu',
         correctAnswer: null,
         hotspots: [],
         createdAt: Date.now(),
@@ -221,20 +224,43 @@ export default function QuestionCropEditor({
 
       {/* Action Bar */}
       {cropBox && cropBox.w > 10 && cropBox.h > 10 && (
-        <div className="flex items-center justify-between bg-blue-50 border border-blue-200 rounded-xl p-4">
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold text-blue-900">Soru Numarası:</span>
-            <input
-              type="number"
-              min={1}
-              value={questionNum}
-              onChange={(e) => setQuestionNum(parseInt(e.target.value) || 1)}
-              className="w-16 text-xs font-bold text-center border border-blue-300 rounded-lg p-1.5 bg-white text-slate-800"
-            />
+        <div className="flex flex-wrap items-center justify-between gap-4 bg-blue-50 border border-blue-200 rounded-xl p-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold text-blue-900">Soru No:</span>
+              <input
+                type="number"
+                min={1}
+                value={questionNum}
+                onChange={(e) => setQuestionNum(parseInt(e.target.value) || 1)}
+                className="w-16 text-xs font-bold text-center border border-blue-300 rounded-lg p-1.5 bg-white text-slate-800"
+              />
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold text-blue-900">Konu:</span>
+              <select
+                value={selectedTopic}
+                onChange={(e) => setSelectedTopic(e.target.value)}
+                className="text-xs font-bold bg-white border border-blue-300 rounded-lg px-2.5 py-1.5 text-blue-950 focus:outline-none focus:ring-2 focus:ring-blue-500 max-w-[200px]"
+              >
+                {topics.length > 0 ? (
+                  topics.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))
+                ) : (
+                  <option value="Genel Konu">Genel Konu</option>
+                )}
+              </select>
+            </div>
+
             <span className="text-xs font-extrabold text-blue-800 bg-blue-200/60 px-3 py-1 rounded-lg">
               Etiket: {activeDoc.yearTagPrefix || 'Etiket'} • Soru {questionNum}
             </span>
           </div>
+
           <button
             onClick={handleCreateQuestion}
             className="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md transition-all flex items-center gap-2"

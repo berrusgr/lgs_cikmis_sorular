@@ -6,6 +6,7 @@ import { Question, OptionLetter } from '@/types/project';
 
 interface QuestionCardProps {
   question: Question;
+  topics?: string[];
   isSelected: boolean;
   onSelectToggle: (id: string) => void;
   onUpdate: (updated: Question) => void;
@@ -14,14 +15,28 @@ interface QuestionCardProps {
 
 export default function QuestionCard({
   question,
+  topics = [],
   isSelected,
   onSelectToggle,
   onUpdate,
   onDelete,
 }: QuestionCardProps) {
   const [topicInput, setTopicInput] = useState(question.topic);
+  const [isCustomTopic, setIsCustomTopic] = useState(
+    topics.length > 0 && !topics.includes(question.topic)
+  );
 
-  const handleTopicChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleSelectTopic = (val: string) => {
+    if (val === '__custom__') {
+      setIsCustomTopic(true);
+    } else {
+      setIsCustomTopic(false);
+      setTopicInput(val);
+      onUpdate({ ...question, topic: val });
+    }
+  };
+
+  const handleCustomTopicChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setTopicInput(e.target.value);
     onUpdate({ ...question, topic: e.target.value });
   };
@@ -87,18 +102,45 @@ export default function QuestionCard({
           />
         </div>
 
-        {/* Topic Input */}
+        {/* Topic Input / Select */}
         <div>
           <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1">
             <Tag className="w-3 h-3 text-slate-400" /> Konu:
           </label>
-          <input
-            type="text"
-            value={topicInput}
-            onChange={handleTopicChange}
-            placeholder="Örn: Üslü Sayılar"
-            className="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
-          />
+          {topics.length > 0 && !isCustomTopic ? (
+            <select
+              value={question.topic}
+              onChange={(e) => handleSelectTopic(e.target.value)}
+              className="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            >
+              {topics.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+              <option value="__custom__">➕ Özel Konu Gir...</option>
+            </select>
+          ) : (
+            <div className="flex gap-1.5">
+              <input
+                type="text"
+                value={topicInput}
+                onChange={handleCustomTopicChange}
+                placeholder="Örn: Fiilimsiler"
+                className="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              />
+              {topics.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setIsCustomTopic(false)}
+                  className="text-[11px] font-bold bg-slate-200 hover:bg-slate-300 px-2 rounded-lg text-slate-700 whitespace-nowrap"
+                  title="Listeden Seç"
+                >
+                  Listeden Seç
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Correct Answer Selection */}

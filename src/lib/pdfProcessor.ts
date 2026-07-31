@@ -27,7 +27,8 @@ export async function processPdfFile(
       onProgress(i, pageCount);
     }
     const page = await pdfDoc.getPage(i);
-    const scale = 2.5;
+    // Render at 4.0x scale (300+ DPI equivalent) for ultra-sharp crisp text & diagrams
+    const scale = 4.0;
     const viewport = page.getViewport({ scale });
 
     const canvas = document.createElement('canvas');

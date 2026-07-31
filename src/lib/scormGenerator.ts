@@ -132,92 +132,119 @@ export async function generateScorm12Package(
   -webkit-tap-highlight-color: transparent;
 }
 
-body {
+html, body {
+  height: 100%;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background-color: var(--bg-color);
   color: var(--text-primary);
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
 }
 
 .scorm-container {
   width: 100%;
   max-width: 1000px;
+  height: 100dvh;
+  max-height: 100dvh;
   margin: 0 auto;
-  padding: 16px;
-  flex: 1;
+  padding: 10px 14px;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 header.app-header {
+  flex-shrink: 0;
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 16px 24px;
-  margin-bottom: 16px;
+  border-radius: 10px;
+  padding: 8px 16px;
+  margin-bottom: 8px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 
 .title-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   background-color: #eff6ff;
   color: #1e40af;
-  font-size: 0.875rem;
-  font-weight: 600;
-  padding: 4px 12px;
-  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 16px;
+}
+
+main#question-area {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .question-card-wrapper {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
-  padding: 24px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04);
   position: relative;
   overflow: hidden;
 }
 
 .question-image-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   position: relative;
   width: 100%;
   border-radius: 8px;
   overflow: hidden;
   user-select: none;
-  background-color: #fff;
-  margin-bottom: 20px;
+  background-color: #ffffff;
+  margin-bottom: 6px;
 }
 
 .question-image {
-  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
   height: auto;
+  object-fit: contain;
+  object-position: center;
   display: block;
   pointer-events: none;
+  image-rendering: -webkit-optimize-contrast;
 }
 
 .option-bar-container {
+  flex-shrink: 0;
   background-color: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 16px;
-  margin-top: 16px;
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-top: 4px;
 }
 
 .option-bar-header {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: #475569;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 12px;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -226,16 +253,18 @@ header.app-header {
 .option-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  gap: 8px;
 }
 
 .option-btn {
+  height: 44px;
+  min-height: 44px;
   background-color: #ffffff;
   color: #0f172a;
   border: 2px solid #cbd5e1;
-  border-radius: 12px;
-  padding: 16px 8px;
-  font-size: 1.25rem;
+  border-radius: 10px;
+  padding: 4px;
+  font-size: 1.15rem;
   font-weight: 900;
   cursor: pointer;
   display: flex;
@@ -256,15 +285,17 @@ header.app-header {
   color: #ffffff;
   border-color: #2563eb;
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .nav-toolbar {
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-top: auto;
+  margin-top: 8px;
+  height: 44px;
 }
 
 .btn {
@@ -272,9 +303,10 @@ header.app-header {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 48px;
-  padding: 0 24px;
-  font-size: 1rem;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 0.9rem;
   font-weight: 600;
   border-radius: 10px;
   border: none;
@@ -332,14 +364,14 @@ header.app-header {
 
 .tag-year {
   position: absolute;
-  bottom: 12px;
-  right: 16px;
+  bottom: 8px;
+  right: 12px;
   background-color: rgba(15, 23, 42, 0.75);
   color: #fff;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 12px;
+  padding: 3px 8px;
+  border-radius: 10px;
   pointer-events: none;
 }
 `;

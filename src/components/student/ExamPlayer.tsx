@@ -133,11 +133,11 @@ export default function ExamPlayer({ project, questions, onExitPreview }: ExamPl
         /* Active Question Display */
         <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-md relative overflow-hidden space-y-6">
           {/* Question Image Container */}
-          <div className="relative rounded-xl border border-slate-100 overflow-hidden bg-white select-none">
+          <div className="relative rounded-xl border border-slate-100 overflow-hidden bg-white select-none max-h-[60vh] flex items-center justify-center">
             <img
               src={currentQuestion.imageDataUrl}
               alt={currentQuestion.yearTag}
-              className="w-full h-auto block pointer-events-none"
+              className="max-w-full max-h-[60vh] w-auto h-auto object-contain block pointer-events-none"
             />
 
             {/* Year Tag Badge */}

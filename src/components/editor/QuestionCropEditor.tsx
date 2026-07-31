@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { Crop, Plus, ChevronLeft, ChevronRight, Tag } from 'lucide-react';
+import { Crop, Plus, ChevronLeft, ChevronRight, Tag, Loader2, Sparkles } from 'lucide-react';
 import { PdfDocumentInfo, Question } from '@/types/project';
 import { cropQuestionImage } from '@/lib/pdfProcessor';
+import { analyzeQuestionTopic } from '@/lib/topicAnalyzer';
 
 interface QuestionCropEditorProps {
   documents: PdfDocumentInfo[];
@@ -34,6 +35,7 @@ export default function QuestionCropEditor({
   const imgRef = useRef<HTMLImageElement>(null);
 
   const [questionNum, setQuestionNum] = useState<number>(1);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
 
   // Handle Dragging
   const handleMouseDown = (e: React.MouseEvent) => {
@@ -83,7 +85,16 @@ export default function QuestionCropEditor({
     };
 
     try {
+      setIsAnalyzing(true);
       const croppedDataUrl = await cropQuestionImage(activePage.dataUrl, realCrop);
+
+      // Guess the topic using AI (OCR + Keyword match)
+      const guessedTopic = await analyzeQuestionTopic(croppedDataUrl, topics);
+      const finalTopic = guessedTopic || selectedTopic || topics[0] || 'Genel Konu';
+
+      if (guessedTopic && guessedTopic !== selectedTopic) {
+        setSelectedTopic(guessedTopic); // update dropdown for next time
+      }
 
       // Construct year tag: "2024 LGS • Soru 1"
       const prefix = (activeDoc.yearTagPrefix || activeDoc.name.replace(/\.pdf$/i, '')).trim();
@@ -96,7 +107,7 @@ export default function QuestionCropEditor({
         pageNumber: activePage.pageNumber,
         questionNumber: questionNum,
         imageDataUrl: croppedDataUrl,
-        topic: selectedTopic || topics[0] || 'Genel Konu',
+        topic: finalTopic,
         correctAnswer: null,
         hotspots: [],
         createdAt: Date.now(),
@@ -107,6 +118,8 @@ export default function QuestionCropEditor({
       setCropBox(null);
     } catch (err) {
       console.error('Kırpma hatası:', err);
+    } finally {
+      setIsAnalyzing(false);
     }
   };
 
@@ -261,12 +274,23 @@ export default function QuestionCropEditor({
             </span>
           </div>
 
-          <button
-            onClick={handleCreateQuestion}
-            className="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md transition-all flex items-center gap-2"
-          >
-            <Plus className="w-4 h-4" /> Soru Kartı Oluştur
-          </button>
+                <button
+                  onClick={handleCreateQuestion}
+                  disabled={isAnalyzing}
+                  className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-bold py-2.5 px-4 rounded-xl transition-all shadow-sm shadow-blue-600/20"
+                >
+                  {isAnalyzing ? (
+                    <>
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      Konu Analiz Ediliyor...
+                    </>
+                  ) : (
+                    <>
+                      <Plus className="w-5 h-5" />
+                      Kırp & Soru Olarak Ekle
+                    </>
+                  )}
+                </button>
         </div>
       )}
     </div>

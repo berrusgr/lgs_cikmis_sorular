@@ -27,8 +27,8 @@ export async function processPdfFile(
       onProgress(i, pageCount);
     }
     const page = await pdfDoc.getPage(i);
-    // Render at 4.0x scale (300+ DPI equivalent) for ultra-sharp crisp text & diagrams
-    const scale = 4.0;
+    // Render at 2.5x scale (sufficient for sharp text without blowing up memory)
+    const scale = 2.5;
     const viewport = page.getViewport({ scale });
 
     const canvas = document.createElement('canvas');
@@ -40,13 +40,18 @@ export async function processPdfFile(
       context.imageSmoothingEnabled = true;
       context.imageSmoothingQuality = 'high';
 
+      // Use a white background because JPEG doesn't support transparency
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+
       await page.render({
         canvasContext: context,
         viewport: viewport,
         canvas: canvas,
       } as any).promise;
 
-      const dataUrl = canvas.toDataURL('image/png');
+      // Use JPEG with 0.85 quality to drastically reduce Base64 JSON payload size
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
       pages.push({
         pageNumber: i,
         dataUrl,
@@ -96,6 +101,11 @@ export async function cropQuestionImage(
 
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
+
+      // Use a white background because JPEG doesn't support transparency
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
       ctx.drawImage(
         img,
         crop.x,
@@ -108,7 +118,8 @@ export async function cropQuestionImage(
         crop.height
       );
 
-      resolve(canvas.toDataURL('image/png'));
+      // Use JPEG with 0.85 quality to reduce base64 size drastically
+      resolve(canvas.toDataURL('image/jpeg', 0.85));
     };
     img.onerror = (err) => reject(err);
     img.src = pageDataUrl;

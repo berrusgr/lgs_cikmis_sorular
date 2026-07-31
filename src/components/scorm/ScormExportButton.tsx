@@ -8,9 +8,10 @@ import { generateScorm12Package } from '@/lib/scormGenerator';
 interface ScormExportButtonProps {
   project: ProjectMetadata;
   questions: Question[];
+  label?: string;
 }
 
-export default function ScormExportButton({ project, questions }: ScormExportButtonProps) {
+export default function ScormExportButton({ project, questions, label }: ScormExportButtonProps) {
   const [isExporting, setIsExporting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -62,7 +63,7 @@ export default function ScormExportButton({ project, questions }: ScormExportBut
           </>
         ) : (
           <>
-            <FileArchive className="w-4 h-4" /> EBA'ya Yüklenebilir SCORM 1.2 Oluştur (.zip)
+            <FileArchive className="w-4 h-4" /> {label || "EBA'ya Yüklenebilir SCORM 1.2 Oluştur (.zip)"}
           </>
         )}
       </button>

@@ -1,10 +1,11 @@
 import type { NextConfig } from "next";
 
-const isGithubActions = process.env.GITHUB_ACTIONS || false;
-
 const nextConfig: NextConfig = {
-  output: "export",
-  basePath: isGithubActions ? "/lgs_cikmis_sorular" : "",
+  experimental: {
+    serverActions: {
+      bodySizeLimit: '50mb',
+    },
+  },
   images: {
     unoptimized: true,
   },
